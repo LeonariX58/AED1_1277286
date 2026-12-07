@@ -22,13 +22,10 @@ void addEdge(int source, int destination, int index, int head[], Edge edges[]) {
 }
 
 int dfs(int v, int head[], Edge edges[], int state[]) {
-
     state[v] = 1;
 
     for (int i = head[v]; i != -1; i = edges[i].next) {
-
         int neighbor = edges[i].destination;
-
         if (state[neighbor] == 1) {
             return 1;
         }
@@ -39,35 +36,27 @@ int dfs(int v, int head[], Edge edges[], int state[]) {
             }
         }
     }
-
     state[v] = 2;
-
     return 0;
 }
 
 // Checa se o grafo tem ciclo
 int hasCycle(int n, int head[], Edge edges[], int state[]) {
-
     for (int i = 1; i <= n; i++) {
-
         if (state[i] == 0) {
-
             if (dfs(i, head, edges, state)) {
                 return 1;
             }
         }
     }
-
     return 0;
 }
 
 int main() {
-
     int T;
     scanf("%d", &T);
 
     while (T--) {
-
         int N, M;
         scanf("%d %d", &N, &M);
 
@@ -79,17 +68,14 @@ int main() {
         initializeGraph(N, head);
 
         for (int i = 0; i < M; i++) {
-
             int A, B;
             scanf("%d %d", &A, &B);
-
             addEdge(A, B, i, head, edges);
         }
 
         if (hasCycle(N, head, edges, state)) {
             printf("SIM\n");
-        }
-        else {
+        } else {
             printf("NAO\n");
         }
 
@@ -97,6 +83,5 @@ int main() {
         free(state);
         free(edges);
     }
-
     return 0;
 }

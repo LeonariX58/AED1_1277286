@@ -17,9 +17,7 @@ void dfs(int v, int n, int **mat, int *tempVis, int *vis) {
     tempVis[v] = 1;
 
     for (int i = 0; i < n; i++) {
-
         if (mat[v][i] == 1 && !vis[i]) {
-
             dfs(i, n, mat, tempVis, vis);
         }
     }
